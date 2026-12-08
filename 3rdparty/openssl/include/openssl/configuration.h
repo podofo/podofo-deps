@@ -11,8 +11,10 @@
 #include "Win64/configuration.h"
 #elif defined(_MSC_VER) && defined(_M_ARM64)
 #include "Win64Arm/configuration.h"
-#elif defined(__linux__)
+#elif defined(__linux__) && !defined(__ANDROID__) && defined(__x86_64__)
 #include "linux-x86_64/configuration.h"
+#elif defined(__linux__) && !defined(__ANDROID__) && defined(__aarch64__)
+#include "linux-arm64/configuration.h"
 #elif defined(__APPLE__) && TARGET_OS_OSX == 1 && defined(__x86_64__)
 #include "macos-x86_64/configuration.h"
 #elif defined(__APPLE__) && TARGET_OS_OSX == 1 && defined(__aarch64__)
